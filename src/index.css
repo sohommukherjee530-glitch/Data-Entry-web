@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --text-muted-color: #495057;
+  --card-bg-color: #fff;
+  --border-color: #e9ecef;
+  --nav-bg-color: rgba(248, 249, 250, 0.85);
+  --btn-solid-bg: #343a40;
+  --btn-solid-text: #fff;
+  --btn-solid-hover-bg: #212529;
+  --btn-outline-text: #343a40;
+  --btn-outline-border: #343a40;
+  --btn-outline-hover-bg: #343a40;
+  --btn-outline-hover-text: #fff;
+  --section-glow-color: rgba(218, 165, 32, 0.3);
+  --link-active-glow: 0 0 8px rgba(218, 165, 32, 0.7);
+  --nav-contact-btn-bg: linear-gradient(145deg, #DAA520, #B8860B);
+  --nav-contact-btn-text: #fff;
+  --nav-contact-btn-hover-shadow: 0 0 10px rgba(218, 165, 32, 0.6);
+  --logo-color: #343a40;
+  --input-bg: #fff;
+  --input-border: #ced4da;
+  --input-focus-border: #B8860B;
+  --input-focus-shadow: rgba(184, 134, 11, 0.25);
+  --golden-glow: 0 0 15px rgba(218, 165, 32, 0.6);
+  --nav-blur: blur(10px);
+  --card-hover-transform: translateY(-5px);
+  --card-hover-shadow: 0 10px 20px rgba(218, 165, 32, 0.2);
+}
+
+html.dark {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --text-muted-color: #a0a0a0;
+  --card-bg-color: #1e1e1e;
+  --border-color: #333333;
+  --nav-bg-color: rgba(30, 30, 30, 0.85);
+  --btn-solid-bg: #e0e0e0;
+  --btn-solid-text: #121212;
+  --btn-solid-hover-bg: #f5f5f5;
+  --btn-outline-text: #e0e0e0;
+  --btn-outline-border: #e0e0e0;
+  --btn-outline-hover-bg: #e0e0e0;
+  --btn-outline-hover-text: #121212;
+  --section-glow-color: rgba(255, 215, 0, 0.25);
+  --link-active-glow: 0 0 8px rgba(255, 215, 0, 0.8);
+  --nav-contact-btn-bg: linear-gradient(145deg, #FFD700, #DAA520);
+  --nav-contact-btn-text: #121212;
+  --nav-contact-btn-hover-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+  --logo-color: #e0e0e0;
+  --input-bg: #2a2a2a;
+  --input-border: #444;
+  --input-focus-border: #FFD700;
+  --input-focus-shadow: rgba(255, 215, 0, 0.25);
+  --golden-glow: 0 0 20px rgba(255, 215, 0, 0.7);
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .orbitron-font {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--text-color);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+p { 
+  color: var(--text-muted-color); 
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+.btn-solid {
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+  border: 1px solid var(--btn-solid-bg);
+}
+
+.btn-solid:hover {
+  background-color: var(--btn-solid-hover-bg);
+  border-color: var(--btn-solid-hover-bg);
+  box-shadow: var(--golden-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--btn-outline-text);
+  border: 1px solid var(--btn-outline-border);
+}
+
+.btn-outline:hover {
+  background-color: var(--btn-outline-hover-bg);
+  color: var(--btn-outline-hover-text);
+  box-shadow: var(--golden-glow);
+  transform: translateY(-2px);
+}
+
+.form-input-minimal {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-color);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.form-input-minimal::placeholder {
+  color: var(--text-muted-color);
+}
+
+.form-input-minimal:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: var(--golden-glow);
+  outline: none;
+}
+
+/* Enhanced Card Hover Effects */
+.bg-\[var\(--card-bg-color\)\] {
+  transition: all 0.3s ease-in-out;
+}
+
+.bg-\[var\(--card-bg-color\)\]:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--golden-glow);
+}
+
+/* FAQ Cards */
+button.w-full {
+  transition: all 0.3s ease-in-out;
+}
+
+button.w-full:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--golden-glow);
+}
+
+/* Service Cards */
+.service-card {
+  transition: all 0.3s ease-in-out;
+}
+
+.service-card:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--golden-glow);
+}
+
+/* About Section Cards */
+.hover-card {
+  transition: all 0.3s ease-in-out;
+}
+
+.hover-card:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--golden-glow);
+}
+
+.hover\:shadow-gold:hover {
+  animation: glow 2s infinite;
+}
+
+.section-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Loading Screen Animation */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loading-logo {
+  width: 200px;
+  height: auto;
+  animation: logoAnimation 1s ease-in-out;
+}
+
+@keyframes logoAnimation {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  50% {
+    transform: scale(1.1) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Navigation Styles */
+.navbar {
+  background-color: rgba(var(--nav-bg-color-rgb), 0.85);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background-color: rgba(var(--nav-bg-color-rgb), 0.95);
+}
+
+.nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-color);
+  text-shadow: var(--golden-glow);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #DAA520, #FFD700);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Service Card Animation */
+.service-card {
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  animation: glow 2s infinite;
+}
+
+/* Footer Link Animation */
+.footer-link {
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #DAA520;
+  text-shadow: var(--golden-glow);
+  transform: translateX(5px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(218, 165, 32, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(218, 165, 32, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(218, 165, 32, 0.2);
+  }
+}
+
+/* Scroll Down Animation */
+.scroll-down {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Section Dividers */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--text-color), transparent);
+  margin: 4rem 0;
+  opacity: 0.2;
+}
+
+@media (max-width: 768px) {
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Enhanced Card Hover Effects */
+.hover-card {
+  transition: all 0.3s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--golden-glow);
+}
+
+/* Enhanced Section Spacing */
+.section {
+  padding: 80px 0;
+}
+
+.section-title {
+  margin-bottom: 32px;
+}
+
+.section-subtitle {
+  margin-bottom: 60px;
+}
+
+/* Enhanced Form Spacing */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-input {
+  margin-bottom: 20px;
+}
+
+/* Enhanced Button Spacing */
+.btn {
+  padding: 12px 24px;
+  margin: 8px;
+}
+
+/* Enhanced Navigation Spacing */
+.nav-item {
+  padding: 12px 20px;
+}
+
+/* Enhanced Mobile Responsiveness */
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 16px;
+  }
+  
+  .container {
+    padding: 0 24px;
+  }
+  
+  .grid {
+    gap: 24px;
+  }
+}
+
+/* Enhanced Card Animations */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--golden-glow);
+}
